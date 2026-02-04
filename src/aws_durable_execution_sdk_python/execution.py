@@ -266,7 +266,7 @@ def durable_execution(
                     "Unexpected payload provided to start the durable execution. "
                     "Check your resource configurations to confirm the durability is set."
                 )
-                raise ExecutionError(msg) from e
+                raise ExecutionError(msg).with_traceback(e.__traceback__)
 
             # Use custom client if provided, otherwise initialize from environment
             service_client = (
